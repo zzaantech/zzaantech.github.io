@@ -84,3 +84,11 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
 @media (max-width:480px){.set{flex-wrap:wrap;gap:4px 8px}.set .sum{width:100%}}
 /* 좁은 화면: 당첨번호 표에서 번호 6개가 한눈에 보이게 */
 @media (max-width:480px){.scroll table{font-size:13px}.scroll th,.scroll td{padding-left:4px;padding-right:4px}.scroll td .ball{width:22px;height:22px;font-size:11px;margin-right:2px}}
+/* 최근 회차 상세 */
+tr.tap{cursor:pointer}
+tr.tap td:first-child{color:var(--accent);font-weight:700}
+tr.tap i{font-style:normal;font-size:10px;margin-left:2px}
+tr.detail td{background:var(--soft);white-space:normal}
+tr.detail div{position:sticky;left:4px;max-width:min(290px,80vw);line-height:1.7}
+tr.detail li{margin-left:18px}
+@media (max-width:340px){.scroll table{font-size:12px}.scroll td .ball{width:19px;height:19px;font-size:10px;margin-right:1px}}

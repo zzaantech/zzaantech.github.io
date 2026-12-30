@@ -15,6 +15,35 @@
 
   const ball = n => `<span class="ball b${Math.min(5, Math.ceil(n / 10))}">${n}</span>`;
 
+  // 최근 10회는 누르면 상세(특이사항, 1등 자동·수동)를 보여 준다
+  const recent = new Set(all.slice(0, 10).map(r => r.round));
+  let types = {};
+  try { const t = await fetch('/data/win_types.json'); if (t.ok) types = await t.json(); } catch (e) {}
+  const notes = r => {
+    const n = r.numbers, out = [];
+    out.push(r.winners1 ? `1등 ${r.winners1}명, 1인당 ${r.prize1.toLocaleString()}원` : '1등 당첨자 없음');
+    const t = types[r.round];
+    if (t) out.push(`1등 구매 방식: 자동 ${t[0]} · 수동 ${t[1]} · 반자동 ${t[2]}`);
+    const runs = [];
+    n.forEach((v, i) => { if (i && v === n[i - 1] + 1) runs[runs.length - 1].push(v); else runs.push([v]); });
+    const seq = runs.filter(a => a.length > 1).map(a => a.join('·'));
+    out.push(seq.length ? `연속번호 ${seq.join(', ')}` : '연속번호 없음');
+    const prev = all.find(x => x.round === r.round - 1);
+    if (prev) { const same = n.filter(v => prev.numbers.includes(v)); out.push(same.length ? `직전 회차와 겹친 번호 ${same.join(', ')}` : '직전 회차와 겹친 번호 없음'); }
+    const none = ['1~10', '11~20', '21~30', '31~40', '41~45'].filter((_, i) => !n.some(v => Math.ceil(v / 10) === i + 1));
+    if (none.length) out.push(`나오지 않은 번호대 ${none.join(', ')}`);
+    return out;
+  };
+  const toggle = tr => {
+    const next = tr.nextElementSibling, open = next && next.classList.contains('detail');
+    tr.setAttribute('aria-expanded', !open);
+    if (open) { next.remove(); return; }
+    const r = all.find(x => x.round === +tr.dataset.round);
+    tr.insertAdjacentHTML('afterend', `<tr class="detail"><td colspan="8"><div><b>${r.round}회 특이사항</b><ul>${notes(r).map(x => `<li>${x}</li>`).join('')}</ul></div></td></tr>`);
+  };
+  $('rows').addEventListener('click', e => { const tr = e.target.closest('tr[data-round]'); if (tr) toggle(tr); });
+  $('rows').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-round]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(tr); } });
+
   // 조회
   let limit = 50;
   const renderRows = () => {
@@ -23,7 +52,8 @@
     $('more').hidden = list.length <= limit;
     $('rows').innerHTML = list.slice(0, limit).map(r => {
       const sum = r.numbers.reduce((a, b) => a + b, 0), odd = r.numbers.filter(n => n % 2).length;
-      return `<tr><td>${r.round}</td><td>${r.date}</td><td>${r.numbers.map(ball).join('')}</td><td>${r.bonus ? ball(r.bonus) : '—'}</td><td>${sum}</td><td>${odd}:${6 - odd}</td><td>${r.winners1}명</td><td>${r.winners1 ? r.prize1.toLocaleString() + '원' : '당첨자 없음'}</td></tr>`;
+      const tap = recent.has(r.round);
+      return `<tr${tap ? ` class="tap" data-round="${r.round}" tabindex="0" aria-expanded="false"` : ''}><td>${r.round}${tap ? '<i>▾</i>' : ''}</td><td>${r.date}</td><td>${r.numbers.map(ball).join('')}</td><td>${r.bonus ? ball(r.bonus) : '—'}</td><td>${sum}</td><td>${odd}:${6 - odd}</td><td>${r.winners1}명</td><td>${r.winners1 ? r.prize1.toLocaleString() + '원' : '당첨자 없음'}</td></tr>`;
     }).join('') || '<tr><td colspan="8">해당 회차가 없습니다.</td></tr>';
   };
   $('q').addEventListener('input', () => { limit = 50; renderRows(); });
