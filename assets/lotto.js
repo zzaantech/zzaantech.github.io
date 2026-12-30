@@ -89,6 +89,18 @@
         `<text x="${x + bw / 2}" y="${H + 14}" font-size="10" text-anchor="middle" fill="#6b7280">${n}</text>`;
     }).join('') + `<line x1="0" x2="${W}" y1="${y(size * 6 / 45)}" y2="${y(size * 6 / 45)}" stroke="#9ca3af" stroke-dasharray="5 4" opacity=".6"/></svg>`;
 
+    // 최근 10회 합계 꺾은선 (보너스 제외). 점선은 이 10회의 평균
+    const last = all.slice(0, 10).reverse(), sums = last.map(r => r.numbers.reduce((a, b) => a + b, 0));
+    const avg = sums.reduce((a, b) => a + b, 0) / sums.length, lo = Math.min(...sums), span = Math.max(1, Math.max(...sums) - lo);
+    const sx = i => 22 + i * (376 / Math.max(1, sums.length - 1)), sy = v => 24 + (1 - (v - lo) / span) * 110;
+    $('sumLine').innerHTML = `<svg viewBox="0 0 420 180" style="display:block;width:100%;height:auto" role="img" aria-label="최근 ${sums.length}회 번호 합계">` +
+      `<line x1="10" x2="410" y1="${sy(avg)}" y2="${sy(avg)}" stroke="#9ca3af" stroke-dasharray="5 4"/>` +
+      `<text x="10" y="${sy(avg) + 14}" font-size="11" style="fill:var(--muted)">평균 ${avg.toFixed(1)}</text>` +
+      `<polyline fill="none" stroke="#2f7fd6" stroke-width="2.5" points="${sums.map((v, i) => sx(i) + ',' + sy(v)).join(' ')}"/>` +
+      sums.map((v, i) => `<circle cx="${sx(i)}" cy="${sy(v)}" r="3.5" fill="#2f7fd6"><title>${last[i].round}회 합계 ${v}</title></circle>` +
+        `<text x="${sx(i)}" y="${sy(v) - 8}" font-size="11" text-anchor="middle" style="fill:${i === sums.length - 1 ? '#d9534f' : 'var(--text)'}">${v}</text>` +
+        `<text x="${sx(i)}" y="170" font-size="11" text-anchor="middle" style="fill:var(--muted)">${last[i].round}</text>`).join('') + '</svg>';
+
     const box = (title, list, label) => `<div class="card"><h2>${title}</h2><ul>${list.map(n => `<li>${ball(n)}${label(n)}</li>`).join('')}</ul></div>`;
     const top = f => [...nums].sort((a, b) => f(b) - f(a) || a - b).slice(0, 6);
     const zones = [[1, 10], [11, 20], [21, 30], [31, 40], [41, 45]];
