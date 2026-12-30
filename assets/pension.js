@@ -21,14 +21,13 @@ var $=function(i){return document.getElementById(i)};
 if(!$('penForm'))return;
 var run=null;
 function f(v){return Math.round(v).toLocaleString('ko-KR')}
-function money(v){return v>=1e8?(Math.round(v/1e7)/10).toLocaleString('ko-KR')+'억원':f(v)+'원'}
 function pick(){
   var set=$('pm').value==='set',g=+$('pg').value,s=$('pn').value.trim(),ok=/^\d{6}$/.test(s);
   return ok?{n:+s,s:s,groups:set?[1,2,3,4,5]:[g]}:null;
 }
 function show(){
   stop();var p=pick();$('pg').disabled=$('pm').value==='set';
-  $('penMine').innerHTML=p?'<b>'+(p.groups.length>1?'1~5조':p.groups[0]+'조')+' '+p.s+'</b> · '+p.groups.length+'장 '+f(p.groups.length*1000)+'원':'6자리 숫자를 넣어 주세요.';
+  $('penMine').innerHTML=p?'<b>'+(p.groups.length>1?'1~5조':p.groups[0]+'조')+' '+p.s+'</b> · '+p.groups.length+'장 '+LC.won(p.groups.length*1000):'6자리 숫자를 넣어 주세요.';
   [].forEach.call(document.querySelectorAll('[data-run]'),function(b){b.disabled=!p});$('penOut').innerHTML='';plan();
 }
 function auto(){$('pg').value=1+Math.floor(Math.random()*5);$('pn').value=('00000'+Math.floor(Math.random()*1e6)).slice(-6);show()}
@@ -45,7 +44,7 @@ function plan(){
 function report(s,msg){
   var spend=s.n*s.cost,rows='';
   for(var k=0;k<8;k++)rows+='<tr><td>'+NAME[k]+'</td><td>'+f(s.c[k])+'번</td><td>'+(s.first[k]?f(s.first[k])+'회째':'아직 없음')+'</td></tr>';
-  $('penOut').innerHTML='<p><b>'+f(s.n)+'회</b> 추첨 · 구입비 <b>'+money(spend)+'</b>'+(s.n>=52?' · 매주 사면 약 <b>'+f(s.n/52)+'년</b>':'')+'</p><p>당첨금 합계(세전, 연금은 총액) <b>'+money(s.won)+'</b> · 구입비의 '+(spend?f(s.won/spend*100):0)+'%</p><div class="scroll"><table><thead><tr><th>등수</th><th>맞은 장수</th><th>처음 맞은 때</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted" style="margin-top:8px">'+msg+'</p>';
+  $('penOut').innerHTML='<p><b>'+f(s.n)+'회</b> 추첨 · 구입비 <b>'+LC.won(spend)+'</b>'+(s.n>=52?' · 매주 사면 약 <b>'+f(s.n/52)+'년</b>':'')+'</p><p>당첨금 합계(세전, 연금은 총액) <b>'+LC.won(s.won)+'</b> · 구입비의 '+(spend?f(s.won/spend*100):0)+'%</p><div class="scroll"><table><thead><tr><th>등수</th><th>맞은 장수</th><th>처음 맞은 때</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted" style="margin-top:8px">'+msg+'</p>';
 }
 function stop(){if(run){clearTimeout(run.timer);run=null}$('penStop').hidden=true}
 function start(limit,target){

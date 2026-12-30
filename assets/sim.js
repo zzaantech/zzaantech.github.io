@@ -25,18 +25,18 @@ function pct(x){return x>.999?'거의 100%':(x*100).toFixed(1)+'%'}
 function plan(){
   var g=games(),week=g*PRICE,a='',b='',cost=[];
   for(var k=1;k<=5;k++){var t=period(P[k],g);a+='<tr><td>'+k+'등</td><td>'+span(t.mean)+'</td><td>'+span(t.half)+'</td><td>'+span(t.most)+'</td></tr>';
-    b+='<tr><td>'+k+'등</td><td>'+pct(within(P[k],g,80*52))+'</td></tr>';if(k<=3)cost.push(k+'등 <b>'+f(t.mean*week)+'원</b>')}
-  $('planSum').innerHTML='매주 <b>'+g+'게임</b> · 매주 <b>'+f(week)+'원</b> · 1년 <b>'+f(week*52)+'원</b>';
+    b+='<tr><td>'+k+'등</td><td>'+pct(within(P[k],g,80*52))+'</td></tr>';if(k<=3)cost.push(k+'등 <b>'+LC.won(t.mean*week)+'</b>')}
+  $('planSum').innerHTML='매주 <b>'+g+'게임</b> · 매주 <b>'+LC.won(week)+'</b> · 1년 <b>'+LC.won(week*52)+'</b>';
   $('planRows').innerHTML=a;$('lifeRows').innerHTML=b;
   $('planCost').innerHTML='평균 기간 동안 쓰는 비용: '+cost.join(' · ');
-  $('lifeCost').innerHTML='80년 동안 낸 총 비용은 <b>'+f(week*52*80)+'원</b>이에요.';
+  $('lifeCost').innerHTML='80년 동안 낸 총 비용은 <b>'+LC.won(week*52*80)+'</b>이에요.';
 }
 // 평균 환수액: 최신 회차의 등수별 1인당 당첨금(세전) x 이론 확률
 async function payback(){
   try{D=D||await LC.load()}catch(e){return}
   var r=D.all[0];if(!r.ranks)return;
   var part=r.ranks.map(function(x,i){return x[1]*P[i+1]}),ev=part.reduce(function(a,b){return a+b},0);
-  $('payback').innerHTML='1게임(1,000원)당 평균 당첨금(세전) 약 <b>'+f(ev)+'원</b>, 환수율 약 <b>'+f(ev/10)+'%</b>예요. 그중 1등 몫이 약 '+f(part[0])+'원, 2등 몫이 약 '+f(part[1])+'원이에요. '+r.round+'회 당첨금 기준이라 회차마다 달라요.';
+  $('payback').innerHTML='1게임(1,000원)당 평균 당첨금(세전) 약 <b>'+LC.won(ev)+'</b>, 환수율 약 <b>'+f(ev/10)+'%</b>예요. 그중 1등 몫이 약 '+LC.won(part[0])+', 2등 몫이 약 '+LC.won(part[1])+'이에요. '+r.round+'회 당첨금 기준이라 회차마다 달라요.';
 }
 function setNums(a){picked=a.slice().sort(function(x,y){return x-y});$('nums').value=picked.join(' ');show()}
 function read(){var a=LC.parse($('nums').value);var ok=a.length===6&&new Set(a).size===6&&a.every(function(n){return n>=1&&n<=45});picked=ok?a.sort(function(x,y){return x-y}):[];return ok}
@@ -53,7 +53,7 @@ $('simForm').addEventListener('submit',function(e){e.preventDefault()});
 function report(s,done){
   var spend=s.n*PRICE,g=games(),years=s.n/(g*52),names=['','1등','2등','3등','4등','5등'];
   var rows='';for(var k=1;k<=5;k++)rows+='<tr><td>'+names[k]+'</td><td>'+f(s.c[k])+'번</td><td>'+(s.first[k]?f(s.first[k])+'번째':'아직 없음')+'</td></tr>';
-  $('simOut').innerHTML='<p><b>'+f(s.n)+'번</b> 추첨 · 구입비로 치면 <b>'+f(spend)+'원</b>'+(years>=1?' · 매주 '+g+'게임이면 약 <b>'+f(years)+'년</b>':'')+'</p><div class="scroll"><table><thead><tr><th>등수</th><th>맞은 횟수</th><th>처음 맞은 때</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(done?'<p class="muted" style="margin-top:8px">'+done+'</p>':'<p class="muted" style="margin-top:8px">추첨 중…</p>');
+  $('simOut').innerHTML='<p><b>'+f(s.n)+'번</b> 추첨 · 구입비로 치면 <b>'+LC.won(spend)+'</b>'+(years>=1?' · 매주 '+g+'게임이면 약 <b>'+f(years)+'년</b>':'')+'</p><div class="scroll"><table><thead><tr><th>등수</th><th>맞은 횟수</th><th>처음 맞은 때</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(done?'<p class="muted" style="margin-top:8px">'+done+'</p>':'<p class="muted" style="margin-top:8px">추첨 중…</p>');
 }
 function stop(){if(run){run.stop=true;run=null}$('stop').hidden=true}
 // limit: 최대 추첨 수, target: 이 등수가 나오면 멈춤(0=끝까지)
@@ -73,7 +73,7 @@ $('past').addEventListener('click',async function(){
   var el=$('pastOut');if(!read())return;
   try{D=D||await LC.load()}catch(e){el.textContent='데이터를 불러오지 못했어요.';return}
   var c=[0,0,0,0,0,0],top=[];D.all.forEach(function(r){var k=LC.rank(r,picked).k;if(k){c[k]++;if(k<=3)top.push(r.round+'회 '+k+'등')}});
-  el.innerHTML='<p>1~'+D.latest+'회에 매번 이 번호를 샀다면 (구입비 '+f(D.all.length*PRICE)+'원)</p><ul>'+[1,2,3,4,5].map(function(k){return '<li>'+k+'등 '+f(c[k])+'번</li>'}).join('')+'</ul>'+(top.length?'<p class="muted">'+top.join(', ')+'</p>':'');
+  el.innerHTML='<p>1~'+D.latest+'회에 매번 이 번호를 샀다면 (구입비 '+LC.won(D.all.length*PRICE)+')</p><ul>'+[1,2,3,4,5].map(function(k){return '<li>'+k+'등 '+f(c[k])+'번</li>'}).join('')+'</ul>'+(top.length?'<p class="muted">'+top.join(', ')+'</p>':'');
 });
 $('qty').addEventListener('input',plan);$('unit').addEventListener('change',plan);plan();payback();
 if(sets.length)setNums(sets[0]);else auto();

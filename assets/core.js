@@ -18,3 +18,13 @@ function rank(r,nums){var h=nums.filter(function(n){return r.numbers.indexOf(n)>
  if(h===6)return{h:h,k:1};if(h===5&&r.bonus&&nums.indexOf(r.bonus)>=0)return{h:h,k:2};if(h===5)return{h:h,k:3};if(h===4)return{h:h,k:4};if(h===3)return{h:h,k:5};return{h:h,k:0}}
 function parse(s){return(s||'').split(/[^0-9]+/).filter(Boolean).map(Number)}
 return{cls:cls,ball:ball,balls:balls,load:load,rint:rint,statCombos:statCombos,sum:sum,rank:rank,parse:parse,WINDOW:WINDOW}})();
+
+// 금액을 억·만원 단위로: 1234560000 → 12억 3,456만원
+LC.won=function(v){
+  v=Math.round(v);if(v>=1e8)v=Math.round(v/1e4)*1e4;
+  var e=Math.floor(v/1e8),m=Math.floor(v%1e8/1e4),r=v%1e4,a=[];
+  if(e)a.push(e.toLocaleString('ko-KR')+'억');
+  if(m)a.push(m.toLocaleString('ko-KR')+'만');
+  if(r||!a.length)a.push(r.toLocaleString('ko-KR'));
+  return a.join(' ')+'원';
+};
