@@ -55,7 +55,7 @@
     $('bars').innerHTML = `<svg viewBox="0 0 ${W} ${H + 20}" role="img" aria-label="번호별 출현 횟수">` + nums.map(n => {
       const x = (n - 1) * bw, v = count[n], edge = v === max || v === min;
       return `<rect x="${x + 3}" y="${y(v)}" width="${bw - 6}" height="${H - y(v)}" fill="${color[Math.min(4, Math.ceil(n / 10) - 1)]}" opacity="${edge ? 1 : .6}"><title>${n}번 ${v}회</title></rect>` +
-        `<text x="${x + bw / 2}" y="${y(v) - 4}" font-size="10" text-anchor="middle" fill="${edge ? '#111827' : '#6b7280'}">${v}</text>` +
+        `<text x="${x + bw / 2}" y="${y(v) - 4}" font-size="10" text-anchor="middle" style="fill:var(${edge ? '--text' : '--muted'})">${v}</text>` +
         `<text x="${x + bw / 2}" y="${H + 14}" font-size="10" text-anchor="middle" fill="#6b7280">${n}</text>`;
     }).join('') + `<line x1="0" x2="${W}" y1="${y(size * 6 / 45)}" y2="${y(size * 6 / 45)}" stroke="#9ca3af" stroke-dasharray="5 4" opacity=".6"/></svg>`;
 
