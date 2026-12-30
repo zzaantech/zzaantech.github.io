@@ -1,0 +1,89 @@
+(async () => {
+  const $ = id => document.getElementById(id);
+  let data;
+  try {
+    const res = await fetch('/data/rounds.json');
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    $('dataNote').textContent = '당첨번호 데이터를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';
+    return;
+  }
+  const all = [...data.rounds].sort((a, b) => b.round - a.round);
+  const first = all[all.length - 1].round, latest = all[0].round;
+  $('dataNote').textContent = `수록 범위 ${first}~${latest}회 (${all.length}회) · 갱신일 ${data.updatedAt} · 출처 동행복권`;
+
+  const ball = n => `<span class="ball b${Math.min(5, Math.ceil(n / 10))}">${n}</span>`;
+
+  // 조회
+  let limit = 50;
+  const renderRows = () => {
+    const q = $('q').value.trim();
+    const list = q ? all.filter(r => String(r.round).includes(q)) : all;
+    $('more').hidden = list.length <= limit;
+    $('rows').innerHTML = list.slice(0, limit).map(r => {
+      const sum = r.numbers.reduce((a, b) => a + b, 0), odd = r.numbers.filter(n => n % 2).length;
+      return `<tr><td>${r.round}</td><td>${r.date}</td><td>${r.numbers.map(ball).join('')}</td><td>${r.bonus ? ball(r.bonus) : '—'}</td><td>${sum}</td><td>${odd}:${6 - odd}</td><td>${r.winners1}명</td><td>${r.winners1 ? r.prize1.toLocaleString() + '원' : '당첨자 없음'}</td></tr>`;
+    }).join('') || '<tr><td colspan="8">해당 회차가 없습니다.</td></tr>';
+  };
+  $('q').addEventListener('input', () => { limit = 50; renderRows(); });
+  $('more').addEventListener('click', () => { limit += 100; renderRows(); });
+
+  // 통계
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('lotto-period')); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('lotto-period', JSON.stringify(v)); } catch (e) {} }
+  };
+  const renderStats = () => {
+    const sel = $('period').value;
+    $('customBox').hidden = sel !== 'custom';
+    const want = sel === 'all' ? all.length : sel === 'custom' ? Math.floor(+$('custom').value) || 52 : +sel;
+    const size = Math.min(all.length, Math.max(1, want));
+    store.set({ sel, custom: $('custom').value });
+    const rows = all.slice(0, size);
+    $('periodNote').textContent = `${rows[size - 1].round}~${latest}회, ${size}회 기준 (보너스 번호 제외)` +
+      (want !== size ? ` · 수록된 회차에 맞춰 ${size}회로 계산했습니다.` : '');
+
+    const count = Array(46).fill(0), gap = Array(46).fill(null);
+    rows.forEach(r => r.numbers.forEach(n => count[n]++));
+    all.forEach((r, i) => r.numbers.forEach(n => { if (gap[n] === null) gap[n] = i; }));
+    const nums = Array.from({ length: 45 }, (_, i) => i + 1);
+    const max = Math.max(1, ...nums.map(n => count[n])), min = Math.min(...nums.map(n => count[n]));
+
+    const W = 900, H = 200, bw = W / 45, y = v => H - v / max * (H - 22);
+    const color = ['#c99a06', '#2478d0', '#c93c3c', '#6a7488', '#2c9150'];
+    $('bars').innerHTML = `<svg viewBox="0 0 ${W} ${H + 20}" role="img" aria-label="번호별 출현 횟수">` + nums.map(n => {
+      const x = (n - 1) * bw, v = count[n], edge = v === max || v === min;
+      return `<rect x="${x + 3}" y="${y(v)}" width="${bw - 6}" height="${H - y(v)}" fill="${color[Math.min(4, Math.ceil(n / 10) - 1)]}" opacity="${edge ? 1 : .6}"><title>${n}번 ${v}회</title></rect>` +
+        `<text x="${x + bw / 2}" y="${y(v) - 4}" font-size="10" text-anchor="middle" fill="${edge ? '#111827' : '#6b7280'}">${v}</text>` +
+        `<text x="${x + bw / 2}" y="${H + 14}" font-size="10" text-anchor="middle" fill="#6b7280">${n}</text>`;
+    }).join('') + `<line x1="0" x2="${W}" y1="${y(size * 6 / 45)}" y2="${y(size * 6 / 45)}" stroke="#9ca3af" stroke-dasharray="5 4" opacity=".6"/></svg>`;
+
+    const box = (title, list, label) => `<div class="card"><h2>${title}</h2><ul>${list.map(n => `<li>${ball(n)}${label(n)}</li>`).join('')}</ul></div>`;
+    const top = f => [...nums].sort((a, b) => f(b) - f(a) || a - b).slice(0, 6);
+    const zones = [[1, 10], [11, 20], [21, 30], [31, 40], [41, 45]];
+    $('tops').innerHTML =
+      box('많이 나온 번호 6', top(n => count[n]), n => `${count[n]}회`) +
+      box('적게 나온 번호 6', top(n => -count[n]), n => `${count[n]}회`) +
+      box('오래 안 나온 번호 6', top(n => gap[n] ?? all.length), n => gap[n] === null ? `${all.length}회 이상` : `${gap[n]}회째`) +
+      box('구간별 최다', zones.map(([a, b]) => top(n => n >= a && n <= b ? count[n] : -1)[0]), n => `${count[n]}회`) +
+      '<p class="muted">횟수가 같으면 작은 번호를 먼저 보여 줍니다. 오래 안 나온 번호는 수록된 전체 회차 기준입니다.</p>';
+  };
+  const saved = store.get();
+  $('period').value = saved?.sel || '52';
+  $('custom').value = saved?.custom || '';
+  $('period').addEventListener('change', renderStats);
+  $('custom').addEventListener('input', renderStats);
+
+  // 탭
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const show = id => tabs.forEach(b => {
+    const on = b.dataset.tab === id;
+    b.setAttribute('aria-selected', on);
+    $(b.dataset.tab).hidden = !on;
+  });
+  tabs.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.tab); show(b.dataset.tab); }));
+  const fromHash = () => show(location.hash === '#stats' ? 'stats' : 'lookup');
+  addEventListener('hashchange', fromHash);
+  renderRows(); renderStats(); fromHash();
+})();

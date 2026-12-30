@@ -1,0 +1,3 @@
+(async function(){var el=document.getElementById('latest');try{var D=await LC.load(),r=D.all[0],s=LC.sum(r.numbers),o=r.numbers.filter(function(n){return n%2}).length;
+el.innerHTML='<p class="muted">'+r.date+' 추첨 · 출처 동행복권</p><div class="balls">'+r.numbers.map(function(n){return LC.ball(n)}).join('')+(r.bonus?'<span class="plus">+</span>'+LC.ball(r.bonus):'')+'</div><p class="muted" style="margin:12px 0 0">합계 '+s+' · 홀짝 '+o+':'+(6-o)+(r.winners1?' · 1등 '+r.winners1+'명':'')+'</p>';
+document.getElementById('latestTitle').textContent=r.round+'회 당첨번호'}catch(e){el.textContent='당첨번호를 불러오지 못했어요.'}})();

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또 홀짝과 합계 분포 보기</title>
+<meta name="description" content="1~45 번호의 홀짝 개수별 확률과 여섯 번호 합계의 기대값을 계산으로 설명합니다.">
+<link rel="canonical" href="https://zzaantech.github.io/stats/odd-even-sum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zzaantech">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="로또 홀짝과 합계 분포 보기">
+<meta property="og:description" content="1~45 번호의 홀짝 개수별 확률과 여섯 번호 합계의 기대값을 계산으로 설명합니다.">
+<meta property="og:url" content="https://zzaantech.github.io/stats/odd-even-sum/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="bar"><button class="ib" id="menuOpen" type="button" aria-label="전체 메뉴">☰</button><a class="logo" href="/">Zzaantech</a><a class="ib" href="/tools/lotto/#lookup" aria-label="회차 검색">🔍</a></div>
+<nav class="ntabs"><a href="/">홈</a><a href="/tools/lotto/">로또</a><a href="/tools/lotto/generator/">번호 뽑기</a><a href="/tools/lotto/check/">내 번호</a><a href="/tools/lotto/combos/">참고 조합</a><a href="/about/">소개</a></nav>
+</div></header>
+<div class="menu" id="menu"><div class="in"><div class="bar"><button class="ib" id="menuClose" type="button" aria-label="닫기">✕</button><div class="logo">전체 메뉴</div></div>
+<h3>로또</h3><a href="/tools/lotto/">당첨번호 · 통계</a><a class="sub" href="/tools/lotto/generator/">무작위 번호 뽑기</a><a class="sub" href="/tools/lotto/check/">내 번호 대조</a><a class="sub" href="/tools/lotto/combos/">통계 참고 조합</a>
+<h3>통계 해설</h3><a href="/stats/">해설 모음</a><a class="sub" href="/stats/appearance/">출현 횟수 읽기</a><a class="sub" href="/stats/odd-even-sum/" aria-current="page">홀짝·합계 분포</a><a class="sub" href="/stats/myths/">당첨 보장이 틀린 이유</a>
+<h3>사이트</h3><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a>
+</div></div>
+<main>
+
+<h1>홀짝과 합계 분포 보기</h1>
+<div class="card prose">
+<p class="lead">번호 하나하나보다 묶음의 모양을 보면 조합이 어떤 편인지 알 수 있어요. 홀짝과 합계를 계산해 봅니다.</p>
+<h2>홀짝 개수별 확률</h2>
+<p>1~45 중 홀수는 23개, 짝수는 22개예요. 6개를 뽑을 때 홀수가 몇 개인지의 확률은 아래와 같아요(전체 조합 8,145,060개 기준).</p>
+<div class="scroll"><table><thead><tr><th>홀수 개수</th><th>확률</th></tr></thead><tbody>
+<tr><td>0개</td><td>약 0.9%</td></tr><tr><td>1개</td><td>약 7.4%</td></tr><tr><td>2개</td><td>약 22.7%</td></tr><tr><td>3개</td><td>약 33.5%</td></tr><tr><td>4개</td><td>약 25.1%</td></tr><tr><td>5개</td><td>약 9.1%</td></tr><tr><td>6개</td><td>약 1.2%</td></tr>
+</tbody></table></div>
+<p>3:3이 가장 흔하고, 홀수 2~4개인 조합은 약 81%예요. 다만 이 확률은 어떤 조합이든 같은 1등 확률을 바꾸지 않아요. 흔하다는 뜻이지 맞는다는 뜻이 아니에요.</p>
+<h2>합계의 기대값</h2>
+<p>1~45 번호의 평균은 23이에요. 6개를 뽑은 합계의 기대값은 23 × 6 = 138입니다. 합계의 표준편차는 약 30이라서, 정규 근사로 보면 합계가 100~175 사이에 들어갈 확률은 약 77%예요. 이 사이트의 '균형' 뽑기가 합계 100~175를 쓰는 이유도 이 분포 때문이에요.</p>
+<p class="muted">이 글의 숫자는 확률 계산과 과거 결과를 정리한 참고 자료예요. 다음 회차를 예측하지 않아요. 공식 결과는 동행복권에서 확인해 주세요.</p>
+</div>
+<p class="notice">재미와 참고용이에요. 당첨을 보장하지 않아요. 19세 미만은 복권을 살 수 없어요. 도박 문제 상담은 1336이에요.</p>
+<footer>© 2026 Zzaantech · <a href="/privacy/">개인정보처리방침</a></footer>
+</main>
+<nav class="bot"><div class="in"><a href="/tools/lotto/generator/"><b>🎱</b>이번 주 번호</a><a href="/tools/lotto/check/"><b>✅</b>내 번호 확인</a><a href="/tools/lotto/combos/"><b>📊</b>참고 조합</a><a href="/tools/lotto/"><b>📋</b>당첨번호</a></div></nav>
+<script src="/assets/app.js"></script>
+
+</body>
+</html>

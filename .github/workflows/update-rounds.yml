@@ -1,0 +1,35 @@
+name: 당첨번호 갱신
+on:
+  schedule:
+    # 한국 시간 토요일 21:30, 22:15, 23:30 (추첨 발표 후, 늦으면 다시 시도) / 일요일 09:00 (보강)
+    - cron: '30 12 * * 6'
+    - cron: '15 13 * * 6'
+    - cron: '30 14 * * 6'
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-rounds
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 갱신
+        run: node scripts/update_rounds.mjs
+      - name: 변경 있으면 커밋
+        run: |
+          if [ -n "$(git status --porcelain data/rounds.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/rounds.json
+            git commit -m "당첨번호 갱신"
+            git push
+          else
+            echo "변경 없음"
+          fi
