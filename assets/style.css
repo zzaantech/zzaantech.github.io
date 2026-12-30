@@ -92,3 +92,23 @@ tr.detail td{background:var(--soft);white-space:normal}
 tr.detail div{position:sticky;left:4px;max-width:min(290px,80vw);line-height:1.7}
 tr.detail li{margin-left:18px}
 @media (max-width:340px){.scroll table{font-size:12px}.scroll td .ball{width:19px;height:19px;font-size:10px;margin-right:1px}}
+/* 상단 2단 메뉴 */
+.ntabs a.on{color:var(--accent);font-weight:700;border-color:var(--accent)}
+.stabs{display:flex;gap:8px;height:var(--subh);align-items:center;padding:0 8px;overflow-x:auto;scrollbar-width:none;background:var(--soft)}
+.stabs a{flex:0 0 auto;padding:4px 14px;border-radius:18px;font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.stabs a[aria-current]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:700}
+:root{--subh:44px}
+body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#03a94d;color:#fff;font:900 14px/1 Arial,sans-serif}
+@media (max-width:360px){.bot a{font-size:11px}}
+.logo{white-space:nowrap;min-width:0}
+@media (max-width:360px){.ib{width:42px}.logo{font-size:17px}}
+.stabs a{padding:4px 11px}
+.stabs{gap:6px}
+/* 홈 박스 버튼 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;font-weight:700;font-size:15px;text-align:center}
+.grid a b{font-size:28px;font-weight:400;line-height:1.2}
+.grid a b .nb{width:30px;height:30px;font-size:19px}
+.grid a:hover{border-color:var(--accent)}
