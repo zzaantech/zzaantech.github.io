@@ -112,3 +112,5 @@ body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
 .grid a b{font-size:28px;font-weight:400;line-height:1.2}
 .grid a b .nb{width:30px;height:30px;font-size:19px}
 .grid a:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.row .btn{padding:0 6px;white-space:nowrap}

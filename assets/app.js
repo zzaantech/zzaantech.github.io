@@ -8,3 +8,4 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))t(false)})})();
 function show(t){b.textContent=I[t];b.title='화면 색: '+N[t];b.setAttribute('aria-label',b.title+' (눌러서 바꾸기)')}
 show(R.dataset.theme||'');
 b.addEventListener('click',function(){var t=O[(O.indexOf(R.dataset.theme||'')+1)%3];if(t)R.dataset.theme=t;else delete R.dataset.theme;show(t);try{t?localStorage.setItem('theme',t):localStorage.removeItem('theme')}catch(e){}})})();
+(function(){var a=document.querySelector('.stabs [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-8})();
