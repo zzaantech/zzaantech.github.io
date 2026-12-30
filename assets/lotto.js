@@ -81,7 +81,7 @@
     const max = Math.max(1, ...nums.map(n => count[n])), min = Math.min(...nums.map(n => count[n]));
 
     const W = 900, H = 200, bw = W / 45, y = v => H - v / max * (H - 22);
-    const color = ['#c99a06', '#2478d0', '#c93c3c', '#6a7488', '#2c9150'];
+    const color = ['#e08f00', '#0063cc', '#d8314f', '#6e7382', '#2c9e44'];
     $('bars').innerHTML = `<svg viewBox="0 0 ${W} ${H + 20}" role="img" aria-label="번호별 출현 횟수">` + nums.map(n => {
       const x = (n - 1) * bw, v = count[n], edge = v === max || v === min;
       return `<rect x="${x + 3}" y="${y(v)}" width="${bw - 6}" height="${H - y(v)}" fill="${color[Math.min(4, Math.ceil(n / 10) - 1)]}" opacity="${edge ? 1 : .6}"><title>${n}번 ${v}회</title></rect>` +

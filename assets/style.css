@@ -48,7 +48,7 @@ th{color:var(--muted);font-weight:600;background:var(--soft)}
 .more{display:block;margin:12px auto 0;background:var(--bg);color:var(--text);border:1px solid var(--field);border-radius:12px;min-height:48px;padding:0 24px;cursor:pointer;font:inherit}
 .ball{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:15px;font-weight:800;color:#fff;margin-right:4px;line-height:1}
 .ball.hit{outline:3px solid var(--text);outline-offset:1px}
-.b1{background:#d99a00}.b2{background:#2f7fd6}.b3{background:#d9534f}.b4{background:#6b7280}.b5{background:#2f9e5b}
+.b1{background:#e08f00}.b2{background:#0063cc}.b3{background:#d8314f}.b4{background:#6e7382}.b5{background:#2c9e44}
 .balls{display:flex;gap:6px;justify-content:space-between;margin:10px 0 6px}
 .balls .ball{flex:1;max-width:46px;width:auto;height:auto;aspect-ratio:1;font-size:clamp(16px,5vw,21px);margin:0;min-width:36px}
 .balls .plus{align-self:center;color:var(--muted)}
