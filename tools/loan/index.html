@@ -33,19 +33,19 @@
 <main>
 
 <h1>대출 계산기</h1>
-<p class="lead">금액, 금리, 기간을 넣으면 바로 계산해요. 입력값은 저장하거나 보내지 않아요.</p>
+<p class="lead">금액, 금리, 기간을 넣으면 바로 계산해요. 지금 채워진 값은 예시이니 바꿔서 쓰세요. 입력값은 저장하거나 보내지 않아요.</p>
 <form id="loanForm">
 <div class="card">
-<label>대출 금액 (만원) <input id="lp" type="number" inputmode="decimal" min="0" placeholder="예: 10000"></label>
-<label>연 이자율 (%) <input id="lr" type="number" inputmode="decimal" min="0" max="30" step="0.01" placeholder="예: 4.5"></label>
-<label>기간 (년, 최대 50) <input id="ly" type="number" inputmode="decimal" min="0" max="50" placeholder="예: 30"></label>
+<label>대출 금액 (만원) <input id="lp" value="10000" type="number" inputmode="decimal" min="0" placeholder="예: 10000"></label>
+<label>연 이자율 (%) <input id="lr" value="4.5" type="number" inputmode="decimal" min="0" max="30" step="0.01" placeholder="예: 4.5"></label>
+<label>기간 (년, 최대 50) <input id="ly" value="30" type="number" inputmode="decimal" min="0" max="50" placeholder="예: 30"></label>
 <label>상환 방식 <select id="lt"><option value="eq">원리금균등</option><option value="pr">원금균등</option><option value="end">만기일시</option></select></label>
 </div>
 <div class="card"><p id="loanEmpty" class="muted">금액, 이자율(0~30%), 기간을 입력해 주세요.</p>
 <div id="loanOut" hidden><ul id="loanSum"></ul><div class="scroll"><table><thead><tr><th>연차</th><th>원금(만원)</th><th>이자(만원)</th><th>잔액(만원)</th></tr></thead><tbody id="loanRows"></tbody></table></div></div></div>
 <div class="card"><h2>중도상환 수수료</h2>
-<label>중도상환액 (만원) <input id="pa" type="number" inputmode="decimal" min="0"></label>
-<label>수수료율 (%) <input id="pf" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>중도상환액 (만원) <input id="pa" value="1000" type="number" inputmode="decimal" min="0"></label>
+<label>수수료율 (%) <input id="pf" value="1.2" type="number" inputmode="decimal" min="0" step="0.01"></label>
 <label>수수료 부과 기간 (개월) <input id="pp" type="number" inputmode="numeric" min="0" value="36"></label>
 <label>대출 후 지난 기간 (개월) <input id="pm" type="number" inputmode="numeric" min="0" value="0"></label>
 <p id="feeOut" style="margin-top:12px;font-weight:700"></p>

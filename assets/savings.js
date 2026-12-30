@@ -22,5 +22,7 @@ function run(){
   var x=calc(kind,amount,rate,n,$('sc').value==='comp',+$('st').value);
   $('savOut').innerHTML='<li>원금 <b>'+won(x.principal)+'</b></li><li>세전 이자 <b>'+won(x.interest)+'</b></li><li>이자 과세 <b>'+won(x.tax)+'</b></li><li>세후 만기 수령액 <b>'+won(x.total)+'</b></li>';
 }
+// 종류를 바꿀 때 금액이 예시값 그대로면 그 종류의 예시로 바꾼다 (예금 1000만원, 적금 매달 50만원)
+$('sk').addEventListener('input',function(){var a=$('sa');if(a.value==='1000'&&this.value==='ins')a.value='50';else if(a.value==='50'&&this.value==='dep')a.value='1000'});
 $('savForm').addEventListener('input',run);$('savForm').addEventListener('submit',function(e){e.preventDefault()});run();
 })();

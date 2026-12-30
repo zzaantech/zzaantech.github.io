@@ -33,13 +33,13 @@
 <main>
 
 <h1>예적금 이자 계산기</h1>
-<p class="lead">금액, 금리, 기간을 넣으면 바로 계산해요. 입력값은 저장하거나 보내지 않아요.</p>
+<p class="lead">금액, 금리, 기간을 넣으면 바로 계산해요. 지금 채워진 값은 예시이니 바꿔서 쓰세요. 입력값은 저장하거나 보내지 않아요.</p>
 <form id="savForm">
 <div class="card">
 <label>종류 <select id="sk"><option value="dep">예금 (한 번에 맡기기)</option><option value="ins">적금 (매달 넣기)</option></select></label>
-<label><span id="saLabel">예치 금액 (만원)</span> <input id="sa" type="number" inputmode="decimal" min="0" placeholder="예: 1000"></label>
-<label>연 이자율 (%) <input id="sr" type="number" inputmode="decimal" min="0" max="30" step="0.01" placeholder="예: 3.5"></label>
-<label>기간 (개월) <input id="sm" type="number" inputmode="numeric" min="0" max="600" placeholder="예: 12"></label>
+<label><span id="saLabel">예치 금액 (만원)</span> <input id="sa" value="1000" type="number" inputmode="decimal" min="0" placeholder="예: 1000"></label>
+<label>연 이자율 (%) <input id="sr" value="3.5" type="number" inputmode="decimal" min="0" max="30" step="0.01" placeholder="예: 3.5"></label>
+<label>기간 (개월) <input id="sm" value="12" type="number" inputmode="numeric" min="0" max="600" placeholder="예: 12"></label>
 <label>이자 방식 <select id="sc"><option value="simple">단리</option><option value="comp">월복리</option></select></label>
 <label>과세 <select id="st"><option value="15.4">일반과세 15.4%</option><option value="0">비과세</option></select></label>
 </div>
@@ -57,6 +57,6 @@
 </main>
 <nav class="bot"><div class="in"><a href="/"><b>🏠</b>홈</a><a href="/tools/lotto/"><b>🎱</b>로또</a><a href="/tools/loan/"><b>🏦</b>대출</a><a href="/tools/savings/" aria-current="page"><b>💰</b>예적금</a><a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener"><b><span class="nb">N</span></b>블로그</a></div></nav>
 <script src="/assets/app.js?v=046ce87c"></script>
-<script src="/assets/savings.js?v=fdc46316"></script>
+<script src="/assets/savings.js?v=509c18ca"></script>
 </body>
 </html>
