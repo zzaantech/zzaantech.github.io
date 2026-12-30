@@ -39,7 +39,7 @@
     tr.setAttribute('aria-expanded', !open);
     if (open) { next.remove(); return; }
     const r = all.find(x => x.round === +tr.dataset.round);
-    tr.insertAdjacentHTML('afterend', `<tr class="detail"><td colspan="8"><div><b>${r.round}회 특이사항</b><ul>${notes(r).map(x => `<li>${x}</li>`).join('')}</ul></div></td></tr>`);
+    tr.insertAdjacentHTML('afterend', `<tr class="detail"><td colspan="8"><div><b>${r.round}회 특이사항</b><ul>${notes(r).map(x => `<li>${x}</li>`).join('')}</ul><a href="/rounds/${r.round}/">회차 페이지 보기</a></div></td></tr>`);
   };
   $('rows').addEventListener('click', e => { const tr = e.target.closest('tr[data-round]'); if (tr) toggle(tr); });
   $('rows').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-round]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(tr); } });
