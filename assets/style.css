@@ -67,6 +67,8 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
 .bot{position:fixed;bottom:0;left:0;right:0;height:var(--bot);background:var(--bg);border-top:1px solid var(--line);z-index:20}
 .bot .in{display:flex;height:100%}
 .bot a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted);text-decoration:none;min-height:48px}
+.bot .in span[aria-disabled]{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted);text-decoration:none;min-height:48px;opacity:.5}
+.bot span[aria-disabled] b{font-size:20px;font-weight:400;line-height:1}
 .bot a b{font-size:20px;font-weight:400;line-height:1}
 .bot a[aria-current]{color:var(--accent);font-weight:700}
 .menu{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;overflow:auto}
@@ -100,7 +102,7 @@ tr.detail li{margin-left:18px}
 :root{--subh:44px}
 body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
 .nb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#03a94d;color:#fff;font:900 14px/1 Arial,sans-serif}
-@media (max-width:360px){.bot a{font-size:11px}}
+@media (max-width:360px){.bot a,.bot .in span[aria-disabled]{font-size:11px}}
 .logo{white-space:nowrap;min-width:0}
 @media (max-width:360px){.ib{width:42px}.logo{font-size:17px}}
 .stabs a{padding:4px 11px}
