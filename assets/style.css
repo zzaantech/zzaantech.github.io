@@ -121,3 +121,5 @@ body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
 .cmp th:first-child,.cmp td:first-child{text-align:left;white-space:nowrap}
 .cmp th[colspan]{text-align:center}
 details summary{cursor:pointer;font-weight:700;padding:8px 0}
+.qbox{padding:16px}
+.qbox .muted{margin:10px 0 0;font-size:14px}
