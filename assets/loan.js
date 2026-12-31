@@ -14,6 +14,19 @@ function schedule(P,rate,n,type){
 function fee(amount,rate,period,passed){return period>0?amount*rate/100*Math.max(0,period-passed)/period:0}
 window.Loan={schedule:schedule,fee:fee};
 if(!$('loanForm'))return;
+var last;
+function compare(P,rate,n){
+  var two=[schedule(P,rate,n,'eq'),schedule(P,rate,n,'pr')];
+  function m1(v){return (v/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})}
+  function interest(r){return r.reduce(function(s,x){return s+x.int},0)}
+  function row(name,f){return '<tr><td>'+name+'</td>'+two.map(function(r){return '<td>'+f(r)+'</td>'}).join('')+'</tr>'}
+  $('cmpSum').innerHTML=row('첫 달',function(r){return m1(r[0].pay)})+row('마지막 달',function(r){return m1(r[n-1].pay)})+
+    row('총 이자',function(r){return man(interest(r))})+row('총 상환액',function(r){return man(P+interest(r))});
+  var html='';
+  for(var y=0;y*12<n;y++){var end=Math.min(n,y*12+12)-1;
+    html+='<tr><td>'+(y+1)+'년</td>'+two.map(function(r){return '<td>'+m1(r[y*12].pay)+'</td>'}).join('')+two.map(function(r){return '<td>'+man(r[end].bal)+'</td>'}).join('')+'</tr>'}
+  $('cmpRows').innerHTML=html;
+}
 function num(id){return Math.max(0,parseFloat($(id).value)||0)}
 function calc(){
   var P=num('lp')*10000,rate=num('lr'),n=Math.round(num('ly')*12),type=$('lt').value;
@@ -27,6 +40,9 @@ function calc(){
     for(var y=0;y*12<n;y++){var part=rows.slice(y*12,y*12+12),p=0,i=0;part.forEach(function(x){p+=x.pri;i+=x.int});
       html+='<tr><td>'+(y+1)+'년차</td><td>'+man(p)+'</td><td>'+man(i)+'</td><td>'+man(part[part.length-1].bal)+'</td></tr>'}
     $('loanRows').innerHTML=html;
+    compare(P,rate,n);
+    // 만기일시는 비교 대상이 아니라서 연차별 표를 펼쳐 둔다
+    if(type!==last){$('loanDetail').open=type==='end';last=type}
   }
   var amt=num('pa')*10000;
   $('feeOut').textContent=amt&&$('pf').value!==''?'예상 중도상환 수수료: '+won(fee(amt,num('pf'),num('pp'),num('pm'))):'중도상환액과 수수료율을 넣으면 계산해요.';

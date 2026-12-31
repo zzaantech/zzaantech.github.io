@@ -116,3 +116,8 @@ body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
 .grid a:hover{border-color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:default}
 .row .btn{padding:0 6px;white-space:nowrap}
+.cmp{margin-bottom:12px}
+.cmp th,.cmp td{padding:9px 4px;text-align:right}
+.cmp th:first-child,.cmp td:first-child{text-align:left;white-space:nowrap}
+.cmp th[colspan]{text-align:center}
+details summary{cursor:pointer;font-weight:700;padding:8px 0}

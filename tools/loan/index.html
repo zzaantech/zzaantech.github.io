@@ -16,7 +16,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=7975ea8f">
+<link rel="stylesheet" href="/assets/style.css?v=679c8468">
 </head>
 <body class="has-sub">
 <header class="top"><div class="in">
@@ -43,7 +43,13 @@
 <label>상환 방식 <select id="lt"><option value="eq">원리금균등</option><option value="pr">원금균등</option><option value="end">만기일시</option></select></label>
 </div>
 <div class="card"><p id="loanEmpty" class="muted">금액, 이자율(0~30%), 기간을 입력해 주세요.</p>
-<div id="loanOut" hidden><ul id="loanSum"></ul><p class="muted">표는 만원 단위예요. 원금·이자는 한 달 금액이 아니라 1년 합계예요.</p><div class="scroll"><table><thead><tr><th>연차</th><th>원금<br>(1년 합)</th><th>이자<br>(1년 합)</th><th>남은<br>잔액</th></tr></thead><tbody id="loanRows"></tbody></table></div></div></div>
+<div id="loanOut" hidden><ul id="loanSum"></ul><h2>원리금균등 · 원금균등 비교</h2>
+<p class="muted">단위는 만원이에요.</p>
+<div class="scroll"><table class="cmp"><thead><tr><th>항목</th><th>원리금균등</th><th>원금균등</th></tr></thead><tbody id="cmpSum"></tbody></table></div>
+<div class="scroll"><table class="cmp"><thead><tr><th rowspan="2">연차</th><th colspan="2">월 상환액</th><th colspan="2">남은 잔액</th></tr><tr><th>원리금</th><th>원금</th><th>원리금</th><th>원금</th></tr></thead><tbody id="cmpRows"></tbody></table></div>
+<p class="muted">월 상환액은 그 해 첫 달에 내는 금액이고, 잔액은 그 해 말 기준이에요.</p>
+<details id="loanDetail"><summary>선택한 방식의 원금·이자 보기</summary>
+<p class="muted">원금·이자는 한 달 금액이 아니라 1년 합계예요.</p><div class="scroll"><table><thead><tr><th>연차</th><th>원금<br>(1년 합)</th><th>이자<br>(1년 합)</th><th>남은<br>잔액</th></tr></thead><tbody id="loanRows"></tbody></table></div></details></div></div>
 <div class="card"><h2>중도상환 수수료</h2>
 <label>중도상환액 (만원) <input id="pa" value="1000" type="number" inputmode="decimal" min="0"></label>
 <label>수수료율 (%) <input id="pf" value="1.2" type="number" inputmode="decimal" min="0" step="0.01"></label>
@@ -63,6 +69,6 @@
 </main>
 <nav class="bot"><div class="in"><a href="/"><b>🏠</b>홈</a><a href="/tools/lotto/"><b>🎱</b>로또</a><a href="/tools/loan/" aria-current="page"><b>🏦</b>계산</a><span aria-disabled="true"><b>⏳</b>준비중</span><a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener"><b><span class="nb">N</span></b>블로그</a></div></nav>
 <script src="/assets/app.js?v=046ce87c"></script>
-<script src="/assets/loan.js?v=f35da12d"></script>
+<script src="/assets/loan.js?v=0d372c69"></script>
 </body>
 </html>
