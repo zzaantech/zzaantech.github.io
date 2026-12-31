@@ -41,3 +41,6 @@ b.addEventListener('click',function(){var u=location.href;
 if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(e){if(e.name!=='AbortError')copy(u)});else copy(u)})})();
 // 하단 버튼 줄: 지금 화면의 버튼이 보이게
 (function(b,c){if(b&&c)b.scrollLeft=c.offsetLeft-(b.clientWidth-c.offsetWidth)/2})(document.querySelector('.bot .in'),document.querySelector('.bot [aria-current]'));
+// 구글 애널리틱스. 게시된 사이트에서만 켠다 (미리보기 방문은 세지 않음)
+(function(){if(location.hostname!=='zzaantech.github.io')return;var id='G-9KM1NMTCW7',s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id)})();
