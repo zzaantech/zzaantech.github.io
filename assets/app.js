@@ -24,6 +24,6 @@ btn.addEventListener('click',function(){
   if(ask){ask.prompt();ask=null;return}
   if(matchMedia('(display-mode: standalone)').matches)return say('이미 홈 화면에서 열었어요.');
   var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
-  say(ios?'Safari 아래쪽의 공유 버튼(□↑)을 누르고 “홈 화면에 추가”를 고르세요.':/Android/.test(u)?'브라우저 메뉴(⋮ 또는 ≡)에서 “홈 화면에 추가”나 “앱 설치”를 고르세요. 카카오톡·네이버 앱 안이라면 먼저 Chrome으로 여세요.':'휴대폰에서 열면 홈 화면에 추가할 수 있어요. PC에서는 Ctrl+D로 즐겨찾기에 넣으세요.');
+  say(ios?'Safari 아래쪽의 공유 버튼(□↑)을 누르고 “홈 화면에 추가”를 고르세요.':/Android/.test(u)?'브라우저 메뉴(⋮ 또는 ≡)에서 “홈 화면에 추가”나 “앱 설치”를 고르세요. 카카오톡·네이버 앱 안이라면 먼저 Chrome으로 여세요.':'PC의 Chrome·Edge는 주소창 오른쪽의 설치 아이콘이나 메뉴(⋮)의 “앱 설치”를 누르세요. 다른 브라우저는 Ctrl+D로 즐겨찾기에 넣으세요.');
 });
 })();
