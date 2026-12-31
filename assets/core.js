@@ -28,11 +28,26 @@ LC.won=function(v){
   if(r||!a.length)a.push(r.toLocaleString('ko-KR'));
   return a.join(' ')+'원';
 };
-// 번호 구간(1~10, 11~20 …)별로 나온 개수 합계 막대그래프 (보너스 제외)
-LC.zoneChart=function(rounds){
-  var zones=[[1,10],[11,20],[21,30],[31,40],[41,45]],c=[0,0,0,0,0];
-  rounds.forEach(function(r){r.numbers.forEach(function(n){c[Math.min(4,Math.floor((n-1)/10))]++})});
-  var avg=zones.map(function(z){return rounds.length*6*(z[1]-z[0]+1)/45}),max=Math.max.apply(null,c.concat(avg));
-  return '<div class="zc">'+zones.map(function(z,i){return '<div class="zr"><span>'+z[0]+'~'+z[1]+'</span><i><b class="b'+(i+1)+'" style="width:'+(c[i]/max*100).toFixed(1)+'%"></b></i><span><strong>'+c[i]+'</strong> / '+Math.round(avg[i])+'</span></div>'}).join('')+
-    '</div><p class="muted">최근 '+rounds.length+'회에 구간별로 나온 번호 개수예요(보너스 제외). 앞은 실제, 뒤는 고르게 나왔을 때의 개수예요. 41~45는 번호가 5개라 적게 나오는 게 정상이에요.</p>';
+// 회차별 당첨번호 6개 합계 꺾은선 (보너스 제외). 구간 상·하한 = 평균 ± 표준편차. rounds 는 순서 무관
+LC.sumChart=function(rounds){
+  var l=rounds.slice().sort(function(a,b){return a.round-b.round}),n=l.length;
+  var v=l.map(function(r){return r.numbers.reduce(function(a,b){return a+b},0)});
+  var avg=v.reduce(function(a,b){return a+b},0)/n,sd=Math.sqrt(v.reduce(function(a,b){return a+(b-avg)*(b-avg)},0)/n);
+  var lo=Math.round(avg-sd),hi=Math.round(avg+sd),min=Math.min.apply(null,v),max=Math.max.apply(null,v);
+  var x=function(i){return 58+i*236/Math.max(1,n-1)},y=function(s){return 22+(max-s)*176/Math.max(1,max-min)};
+  var tx=function(px,py,s,size,color,anchor){return '<text x="'+px+'" y="'+py+'" font-size="'+size+'" font-weight="700" text-anchor="'+(anchor||'middle')+'" style="fill:'+color+'">'+s+'</text>'};
+  var side=function(val,name,num,color){return tx(50,y(val)-3,name,11,color,'end')+tx(50,y(val)+13,num,15,color,'end')};
+  var h='<svg viewBox="0 0 340 236" style="display:block;width:100%;height:auto" role="img" aria-label="'+l[0].round+'~'+l[n-1].round+'회 당첨번호 합계">'+
+    '<rect x="55" y="'+y(hi)+'" width="242" height="'+(y(lo)-y(hi))+'" fill="#d6aa3c" opacity=".22"/>'+
+    '<line x1="55" x2="297" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="#c4952c"/>'+
+    '<polyline fill="none" stroke="#b07f17" stroke-width="1.8" stroke-linejoin="round" points="'+v.map(function(s,i){return x(i)+','+y(s)}).join(' ')+'"/>'+
+    v.map(function(s,i){return '<circle cx="'+x(i)+'" cy="'+y(s)+'" r="2.2" fill="#b07f17"><title>'+l[i].round+'회 합계 '+s+'</title></circle>'}).join('')+
+    side(hi,'구간 상한',hi,'#d8454f')+side(avg,'평균',avg.toFixed(1),'var(--muted)')+side(lo,'구간 하한',lo,'#3b73d1');
+  var a=v.indexOf(max),b=v.indexOf(min);
+  if(a!==n-1)h+=tx(x(a),y(max)-8,max,12,'var(--text)');
+  if(b!==n-1)h+=tx(x(b),y(min)+17,min,12,'var(--text)');
+  var ly=y(v[n-1]);
+  h+='<circle cx="'+x(n-1)+'" cy="'+ly+'" r="5" fill="#e0732c"/>'+tx(302,ly-3,l[n-1].round+'회',11,'#e0732c','start')+tx(302,ly+13,v[n-1],15,'#e0732c','start');
+  for(var k=0;k<5;k++){var i=Math.round(k*(n-1)/4);h+=tx(x(i),230,l[i].round,11,'var(--muted)')}
+  return h+'</svg><p class="muted">띠는 평균 ± 표준편차 구간이에요. 최근 '+n+'회 중 '+v.filter(function(s){return s>=lo&&s<=hi}).length+'회가 구간 안이에요(보너스 제외). 출처 동행복권</p>';
 };

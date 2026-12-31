@@ -46,7 +46,7 @@ ${t ? `<li>1등 구매 방식: 자동 ${t[0]} · 수동 ${t[1]} · 반자동 ${t
 }
 const index = `<h1>회차별 당첨번호</h1>
 <p class="lead">최근 ${recent.length}회 (${recent[0].round}~${last}회). 이전 회차는 <a href="/tools/lotto/">당첨번호 조회</a>에서 볼 수 있어요.</p>
-<div class="card"><h2>번호 구간별 합계</h2>${globalThis.LC.zoneChart(recent)}</div>
+<div class="card"><h2>회차별 당첨번호 합계 (${recent[0].round}~${last}회)</h2>${globalThis.LC.sumChart(recent)}</div>
 <div class="card">${[...recent].reverse().map(r => `<p><a href="/rounds/${r.round}/">${r.round}회</a> <span class="muted">${r.date}</span><br>${r.numbers.map(ball).join('')}+ ${ball(r.bonus)}</p>`).join('')}</div>`;
 put('rounds/index.html', fill('', '로또 회차별 당첨번호', `${recent[0].round}~${last}회 로또 당첨번호와 회차별 당첨금.`, index));
 put('sitemap-rounds.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...list.map(r => r.round + '/')].map(p => `<url><loc>${BASE}/rounds/${p}</loc></url>`).join('\n')}\n</urlset>\n`);

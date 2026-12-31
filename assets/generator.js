@@ -20,4 +20,4 @@ $('copy').addEventListener('click',function(){var t='[로또 번호 · 재미용
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('msg').textContent='복사했어요.'},function(){$('msg').textContent='복사에 실패했어요.'})});
 $('clr').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}renderHist()});
 renderHist()})();
-(async function(){var el=document.getElementById('zoneChart');if(!el)return;try{var D=await LC.load();el.innerHTML=LC.zoneChart(D.all.slice(0,LC.WINDOW))}catch(e){el.textContent='데이터를 불러오지 못했어요.'}})();
+(async function(){var el=document.getElementById('zoneChart');if(!el)return;try{var D=await LC.load();el.innerHTML=LC.sumChart(D.all.slice(0,LC.WINDOW))}catch(e){el.textContent='데이터를 불러오지 못했어요.'}})();
