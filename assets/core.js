@@ -28,3 +28,11 @@ LC.won=function(v){
   if(r||!a.length)a.push(r.toLocaleString('ko-KR'));
   return a.join(' ')+'원';
 };
+// 번호 구간(1~10, 11~20 …)별로 나온 개수 합계 막대그래프 (보너스 제외)
+LC.zoneChart=function(rounds){
+  var zones=[[1,10],[11,20],[21,30],[31,40],[41,45]],c=[0,0,0,0,0];
+  rounds.forEach(function(r){r.numbers.forEach(function(n){c[Math.min(4,Math.floor((n-1)/10))]++})});
+  var avg=zones.map(function(z){return rounds.length*6*(z[1]-z[0]+1)/45}),max=Math.max.apply(null,c.concat(avg));
+  return '<div class="zc">'+zones.map(function(z,i){return '<div class="zr"><span>'+z[0]+'~'+z[1]+'</span><i><b class="b'+(i+1)+'" style="width:'+(c[i]/max*100).toFixed(1)+'%"></b></i><span><strong>'+c[i]+'</strong> / '+Math.round(avg[i])+'</span></div>'}).join('')+
+    '</div><p class="muted">최근 '+rounds.length+'회에 구간별로 나온 번호 개수예요(보너스 제외). 앞은 실제, 뒤는 고르게 나왔을 때의 개수예요. 41~45는 번호가 5개라 적게 나오는 게 정상이에요.</p>';
+};

@@ -104,7 +104,7 @@ body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
 .nb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#03a94d;color:#fff;font:900 14px/1 Arial,sans-serif}
 @media (max-width:360px){.bot a,.bot .in span[aria-disabled]{font-size:11px}}
 .logo{white-space:nowrap;min-width:0}
-@media (max-width:360px){.ib{width:42px}.logo{font-size:17px}}
+@media (max-width:360px){.ib{width:40px}.logo{font-size:17px}}
 .stabs a{padding:4px 11px}
 .stabs{gap:6px}
 /* 홈 박스 버튼 */
@@ -123,3 +123,8 @@ body.has-sub{padding-top:calc(var(--bar) + var(--nav) + var(--subh))}
 details summary{cursor:pointer;font-weight:700;padding:8px 0}
 .qbox{padding:16px}
 .qbox .muted{margin:10px 0 0;font-size:14px}
+.zc{margin:8px 0}
+.zr{display:grid;grid-template-columns:48px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.zr i{display:block;background:var(--line);border-radius:6px;height:14px;overflow:hidden}
+.zr i b{display:block;height:100%}
+.zr>span:last-child{text-align:right;white-space:nowrap}

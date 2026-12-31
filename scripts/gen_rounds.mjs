@@ -13,6 +13,9 @@ try { types = JSON.parse(read('data/win_types.json')); } catch {}
 const won = v => v.toLocaleString('ko-KR') + '원';
 const ball = n => `<span class="ball b${Math.min(5, Math.ceil(n / 10))}">${n}</span>`;
 const list = rounds.slice(-COUNT);
+globalThis.window = globalThis;
+await import('../assets/core.js');
+const recent = rounds.slice(-52); // 목록 화면은 최근 52회만
 const first = list[0].round, last = list.at(-1).round;
 const fill = (id, title, desc, body) => template.replaceAll('{{ID}}', id).replaceAll('{{TITLE}}', title).replaceAll('{{DESC}}', desc).replace('{{BODY}}', () => body);
 
@@ -42,8 +45,9 @@ ${t ? `<li>1등 구매 방식: 자동 ${t[0]} · 수동 ${t[1]} · 반자동 ${t
   put(`rounds/${r.round}/index.html`, fill(`${r.round}/`, `${r.round}회 로또 당첨번호 (${r.date})`, `${r.round}회 로또 당첨번호 ${n.join(', ')} + 보너스 ${r.bonus}. 등수별 당첨금과 1등 실수령액.`, body));
 }
 const index = `<h1>회차별 당첨번호</h1>
-<p class="lead">최근 ${list.length}회 (${first}~${last}회). 이전 회차는 <a href="/tools/lotto/">당첨번호 조회</a>에서 볼 수 있어요.</p>
-<div class="card">${[...list].reverse().map(r => `<p><a href="/rounds/${r.round}/">${r.round}회</a> <span class="muted">${r.date}</span><br>${r.numbers.map(ball).join('')}+ ${ball(r.bonus)}</p>`).join('')}</div>`;
-put('rounds/index.html', fill('', '로또 회차별 당첨번호', `${first}~${last}회 로또 당첨번호와 회차별 당첨금.`, index));
+<p class="lead">최근 ${recent.length}회 (${recent[0].round}~${last}회). 이전 회차는 <a href="/tools/lotto/">당첨번호 조회</a>에서 볼 수 있어요.</p>
+<div class="card"><h2>번호 구간별 합계</h2>${globalThis.LC.zoneChart(recent)}</div>
+<div class="card">${[...recent].reverse().map(r => `<p><a href="/rounds/${r.round}/">${r.round}회</a> <span class="muted">${r.date}</span><br>${r.numbers.map(ball).join('')}+ ${ball(r.bonus)}</p>`).join('')}</div>`;
+put('rounds/index.html', fill('', '로또 회차별 당첨번호', `${recent[0].round}~${last}회 로또 당첨번호와 회차별 당첨금.`, index));
 put('sitemap-rounds.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...list.map(r => r.round + '/')].map(p => `<url><loc>${BASE}/rounds/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`회차 페이지 ${list.length}개 (${first}~${last})`);
