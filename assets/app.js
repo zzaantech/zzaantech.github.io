@@ -27,3 +27,17 @@ btn.addEventListener('click',function(){
   say(ios?'Safari 아래쪽의 공유 버튼(□↑)을 누르고 “홈 화면에 추가”를 고르세요.':/Android/.test(u)?'브라우저 메뉴(⋮ 또는 ≡)에서 “홈 화면에 추가”나 “앱 설치”를 고르세요. 카카오톡·네이버 앱 안이라면 먼저 Chrome으로 여세요.':'PC의 Chrome·Edge는 주소창 오른쪽의 설치 아이콘이나 메뉴(⋮)의 “앱 설치”를 누르세요. 다른 브라우저는 Ctrl+D로 즐겨찾기에 넣으세요.');
 });
 })();
+// 상단 공유 버튼
+(function(){
+var b=document.getElementById('share');if(!b)return;
+function toast(t){var d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;
+d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:99;background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;white-space:nowrap';
+document.body.appendChild(d);setTimeout(function(){d.remove()},2000)}
+function copyOld(u){var a=document.createElement('textarea');a.value=u;a.readOnly=true;a.style.cssText='position:fixed;opacity:0';
+document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();
+if(ok)toast('링크를 복사했어요');else prompt('아래 주소를 복사해 주세요',u)}
+function copy(u){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('링크를 복사했어요')},function(){copyOld(u)});else copyOld(u)}
+b.addEventListener('click',function(){var u=location.href;
+if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(e){if(e.name!=='AbortError')copy(u)});else copy(u)})})();
+// 하단 버튼 줄: 지금 화면의 버튼이 보이게
+(function(b,c){if(b&&c)b.scrollLeft=c.offsetLeft-(b.clientWidth-c.offsetWidth)/2})(document.querySelector('.bot .in'),document.querySelector('.bot [aria-current]'));

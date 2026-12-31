@@ -128,3 +128,21 @@ a.linkcard{display:block;color:var(--text);text-decoration:none}
 .logo img{width:26px;height:26px;vertical-align:-6px;margin-right:4px}
 @media (max-width:360px){.top .ib{width:36px}.top .bar{gap:2px}.top .logo{font-size:15px}.top .logo img{width:22px;height:22px;margin-right:3px}}
 .gh{margin:22px 0 0}
+/* 하단 버튼 줄은 좌우로 민다 */
+.bot .in{overflow-x:auto;scrollbar-width:none}
+.bot .in a{flex:1 0 76px}
+/* 게임 결과 기록 */
+.log{max-width:360px;margin:18px auto 0}
+.log .head{display:flex;justify-content:space-between;align-items:center}
+.log h2{font-size:16px;margin:0}
+.log button{font:inherit;font-size:13px;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;min-height:32px;padding:2px 10px;margin:0;cursor:pointer}
+.log button[hidden]{display:none}
+.log ol{list-style:none;margin:8px 0 0;padding:0;max-height:220px;overflow-y:auto}
+.log li{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.log li{display:flex;flex-wrap:wrap;column-gap:5px}
+.log li>:not(:last-child)::after{content:' \00b7';font-weight:400}
+.log li.lines{display:block}
+.log li.lines span{display:block}
+.log li.lines span:first-of-type{display:inline;margin-left:8px}
+.log li.lines>*::after{content:none}
+.log.card{max-width:none;margin:12px 0}

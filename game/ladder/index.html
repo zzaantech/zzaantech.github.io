@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사다리 게임</title>
+<meta name="description" content="2명에서 10명까지 당첨과 꽝을 정하는 사다리 타기.">
+<link rel="canonical" href="https://zzaantech.github.io/game/ladder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zzaantech">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사다리 게임">
+<meta property="og:description" content="2명에서 10명까지 당첨과 꽝을 정하는 사다리 타기.">
+<meta property="og:url" content="https://zzaantech.github.io/game/ladder/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/coin-64.png" type="image/png" sizes="64x64">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/coin-180.png">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/style.css?v=8bf9e846">
+</head>
+<body class="has-sub">
+<header class="top"><div class="in">
+<div class="bar"><button class="ib" id="menuOpen" type="button" aria-label="전체 메뉴">☰</button><a class="logo" href="/"><img src="/assets/coin-64.png" alt="" width="26" height="26">Zzaantech</a><a class="ib" href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener" aria-label="네이버 블로그"><span class="nb">N</span></a><button class="ib" id="quickOpen" type="button" aria-label="바로가기">⭐</button><button class="ib" id="theme" type="button" aria-label="화면 색 바꾸기">◐</button><button class="ib" id="share" type="button" aria-label="이 화면 공유">🔗</button></div>
+<nav class="ntabs"><a href="/tools/lotto/">로또</a><a href="/tools/loan/">계산기</a><a href="/game/" class="on">게임</a><a href="/webtoon/">웹툰</a></nav>
+<nav class="stabs"><a href="/tools/lotto/sim/">로또</a><a href="/tools/lotto/pension720/">연금복권</a><a href="/game/duel/">계산 대결</a><a href="/game/coin/">동전 받기</a><a href="/game/ladder/" aria-current="page">사다리</a><a href="/game/dice/">주사위</a></nav>
+</div></header>
+<div class="menu" id="menu"><div class="in"><div class="bar"><button class="ib" id="menuClose" type="button" aria-label="닫기">✕</button><div class="logo">전체 메뉴</div></div>
+<h3>로또</h3><a href="/tools/lotto/">당첨번호 · 통계</a><a class="sub" href="/rounds/">회차별 당첨번호</a><a class="sub" href="/tools/lotto/generator/">무작위 번호 뽑기</a><a class="sub" href="/tools/lotto/check/">내 번호 대조</a><a class="sub" href="/tools/lotto/combos/">통계 참고 조합</a>
+<h3>게임</h3><a href="/tools/lotto/sim/">로또</a><a href="/tools/lotto/pension720/">연금복권</a><a href="/game/duel/">AI3대장 계산 대결</a><a href="/game/coin/">ZZ 동전 받기</a><a href="/game/ladder/" aria-current="page">사다리 게임</a><a href="/game/dice/">주사위 게임</a>
+<h3>계산기</h3><a href="/tools/loan/">대출 계산기</a><a href="/tools/savings/">예적금 이자 계산기</a><a href="/tools/salary/">연봉 실수령액 계산기</a><a href="/tools/severance/">퇴직금 계산기</a><a href="/tools/lotto-tax/">로또 당첨금 실수령액</a>
+<h3>해설 글</h3><a href="/guide/">해설 글 모음</a><a class="sub" href="/guide/loan-repayment/">대출 상환 방식</a><a class="sub" href="/guide/deposit-savings/">예금과 적금 차이</a><a class="sub" href="/guide/lotto-tax/">로또 당첨금 세금</a>
+<h3>통계 해설</h3><a href="/stats/">해설 모음</a><a class="sub" href="/stats/appearance/">출현 횟수 읽기</a><a class="sub" href="/stats/odd-even-sum/">홀짝·합계 분포</a><a class="sub" href="/stats/myths/">당첨 보장이 틀린 이유</a>
+<h3>사이트</h3><a href="/about/">소개</a><a href="/links/">도움되는 사이트</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a>
+</div></div>
+<div class="menu" id="quick"><div class="in"><div class="bar"><button class="ib" id="quickClose" type="button" aria-label="닫기">✕</button><div class="logo">바로가기</div></div>
+<div class="qbox"><button class="btn" id="install" type="button">📲 홈 화면에 추가</button><p class="muted" id="installHelp" aria-live="polite" hidden></p></div>
+</div></div>
+<main>
+<style>
+.log{max-width:360px;margin:18px auto 0}
+.log .head{display:flex;justify-content:space-between;align-items:center}
+.log h2{font-size:16px;margin:0}
+.log button{font:inherit;font-size:13px;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;min-height:32px;padding:2px 10px;margin:0;cursor:pointer}
+.log button[hidden]{display:none}
+.log ol{list-style:none;margin:8px 0 0;padding:0;max-height:220px;overflow-y:auto}
+.log li{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.log li{display:flex;flex-wrap:wrap;column-gap:5px}
+.log li>:not(:last-child)::after{content:' \00b7';font-weight:400}
+.log li.lines{display:block}
+.log li.lines span{display:block}
+.log li.lines span:first-of-type{display:inline;margin-left:8px}
+.log li.lines>*::after{content:none}
+</style><style>
+.ladder h1{font-size:18px;margin:0;white-space:nowrap}
+.ladder .title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 3px 6px}
+.ladder .board{max-width:480px;margin:0 auto}
+@media (max-width:520px){.ladder .board{margin:0 -10px}}
+.ladder .row{display:grid}
+.ladder button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:4px 0;margin:0 3px;font-weight:700;cursor:pointer}
+.ladder button:disabled{cursor:default}
+.ladder .set{display:flex;justify-content:center;gap:20px;margin:0 0 6px;font-weight:700}
+.ladder .set span{display:flex;align-items:center;gap:6px}
+.ladder .set button{width:40px;min-height:34px;margin:0;font-size:20px;padding:0}
+.ladder .set button:disabled{opacity:.35}
+.ladder .set b{min-width:20px;text-align:center}
+.ladder .mode{display:flex;gap:4px}
+.ladder .mode button{margin:0;min-height:36px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.ladder .mode button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.ladder .row.many button{margin:0 1px;font-size:12px;border-radius:8px}
+.ladder .heads button.done{color:#fff;border-color:transparent}
+.ladder .feet button.win{box-shadow:0 0 0 2px var(--fg,#fff) inset;background:var(--fill);border-color:var(--fill);color:#fff}
+.ladder svg{display:block;width:100%;margin:4px 0}
+.ladder .acts{display:flex;gap:8px;margin:10px 0}
+.ladder .acts button{flex:1;margin:0}
+.ladder #ladderResult{min-height:24px;text-align:center;font-weight:700;margin:8px 0}
+</style>
+<div class="ladder">
+<div class="board">
+<div class="title"><h1>사다리 게임</h1>
+<div class="mode" role="group" aria-label="당첨 칸 정하기"><button type="button" data-mode="random" aria-pressed="true">무작위</button><button type="button" data-mode="pick" aria-pressed="false">직접 고르기</button></div>
+</div>
+<div class="set">
+<span>인원 <button type="button" data-step="peopleDown" aria-label="인원 줄이기">−</button><b id="ladderPeople">5</b><button type="button" data-step="peopleUp" aria-label="인원 늘리기">+</button></span>
+<span>당첨 <button type="button" data-step="winsDown" aria-label="당첨 줄이기">−</button><b id="ladderWins">1</b><button type="button" data-step="winsUp" aria-label="당첨 늘리기">+</button></span>
+</div>
+<div class="row heads" id="ladderTop"></div>
+<svg id="ladderSvg" viewBox="0 0 300 150" aria-hidden="true"></svg>
+<div class="row feet" id="ladderBottom"></div>
+<p id="ladderResult" aria-live="polite"></p>
+<div class="acts"><button type="button" id="ladderAll">전체 결과 보기</button><button type="button" id="ladderNew">새 사다리</button></div>
+</div>
+<section class="log" id="gameLog" data-key="ladder-log">
+<div class="head"><h2>기록</h2><button type="button">지우기</button></div>
+<p class="muted">아직 기록이 없어요. 기록은 이 기기에만 남아요.</p>
+<ol reversed></ol>
+</section>
+<script src="/game/log.js"></script>
+<script src="/game/ladder/ladder.js"></script>
+</div>
+
+<div class="react" data-post="tab-game"></div>
+<script type="module" src="/assets/react.js?v=a0a863f1"></script>
+<footer>© 2026 Zzaantech · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener">네이버 블로그</a></footer>
+</main>
+<nav class="bot"><div class="in"><a href="/"><b>🏠</b>홈</a><a href="/tools/lotto/"><b>🎱</b>로또</a><a href="/tools/loan/"><b>🏦</b>계산</a><a href="/game/" aria-current="page"><b>🎮</b>게임</a><a href="/webtoon/"><b>📚</b>웹툰</a><a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener"><b><span class="nb">N</span></b>블로그</a></div></nav>
+<script src="/assets/app.js?v=bbb16698"></script>
+
+
+</body>
+</html>

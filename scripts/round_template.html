@@ -18,16 +18,17 @@
 <link rel="apple-touch-icon" href="/assets/coin-180.png">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/style.css?v=399366ea">
+<link rel="stylesheet" href="/assets/style.css?v=8bf9e846">
 </head>
 <body class="has-sub">
 <header class="top"><div class="in">
-<div class="bar"><button class="ib" id="menuOpen" type="button" aria-label="전체 메뉴">☰</button><a class="logo" href="/"><img src="/assets/coin-64.png" alt="" width="26" height="26">Zzaantech</a><a class="ib" href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener" aria-label="네이버 블로그"><span class="nb">N</span></a><button class="ib" id="quickOpen" type="button" aria-label="바로가기">⭐</button><button class="ib" id="theme" type="button" aria-label="화면 색 바꾸기">◐</button><a class="ib" href="/tools/lotto/#lookup" aria-label="회차 검색">🔍</a></div>
-<nav class="ntabs"><a href="/">홈</a><a href="/tools/lotto/" class="on">로또</a><a href="/tools/loan/">계산기</a><a href="/about/">소개</a></nav>
-<nav class="stabs"><a href="/rounds/">회차별</a><a href="/tools/lotto/generator/">번호 뽑기</a><a href="/tools/lotto/check/">내 번호</a><a href="/tools/lotto/combos/">참고 조합</a><a href="/tools/lotto/sim/">확률 게임</a><a href="/tools/lotto/pension720/">연금복권</a></nav>
+<div class="bar"><button class="ib" id="menuOpen" type="button" aria-label="전체 메뉴">☰</button><a class="logo" href="/"><img src="/assets/coin-64.png" alt="" width="26" height="26">Zzaantech</a><a class="ib" href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener" aria-label="네이버 블로그"><span class="nb">N</span></a><button class="ib" id="quickOpen" type="button" aria-label="바로가기">⭐</button><button class="ib" id="theme" type="button" aria-label="화면 색 바꾸기">◐</button><button class="ib" id="share" type="button" aria-label="이 화면 공유">🔗</button></div>
+<nav class="ntabs"><a href="/tools/lotto/" class="on">로또</a><a href="/tools/loan/">계산기</a><a href="/game/">게임</a><a href="/webtoon/">웹툰</a></nav>
+<nav class="stabs"><a href="/rounds/">회차별</a><a href="/tools/lotto/generator/">번호 뽑기</a><a href="/tools/lotto/check/">내 번호</a><a href="/tools/lotto/combos/">참고 조합</a></nav>
 </div></header>
 <div class="menu" id="menu"><div class="in"><div class="bar"><button class="ib" id="menuClose" type="button" aria-label="닫기">✕</button><div class="logo">전체 메뉴</div></div>
-<h3>로또</h3><a href="/tools/lotto/">당첨번호 · 통계</a><a class="sub" href="/rounds/">회차별 당첨번호</a><a class="sub" href="/tools/lotto/generator/">무작위 번호 뽑기</a><a class="sub" href="/tools/lotto/check/">내 번호 대조</a><a class="sub" href="/tools/lotto/combos/">통계 참고 조합</a><a class="sub" href="/tools/lotto/sim/">로또 확률 게임</a><a class="sub" href="/tools/lotto/pension720/">연금복권 720+ 시뮬레이터</a>
+<h3>로또</h3><a href="/tools/lotto/">당첨번호 · 통계</a><a class="sub" href="/rounds/">회차별 당첨번호</a><a class="sub" href="/tools/lotto/generator/">무작위 번호 뽑기</a><a class="sub" href="/tools/lotto/check/">내 번호 대조</a><a class="sub" href="/tools/lotto/combos/">통계 참고 조합</a>
+<h3>게임</h3><a href="/tools/lotto/sim/">로또</a><a href="/tools/lotto/pension720/">연금복권</a><a href="/game/duel/">AI3대장 계산 대결</a><a href="/game/coin/">ZZ 동전 받기</a><a href="/game/ladder/">사다리 게임</a><a href="/game/dice/">주사위 게임</a>
 <h3>계산기</h3><a href="/tools/loan/">대출 계산기</a><a href="/tools/savings/">예적금 이자 계산기</a><a href="/tools/salary/">연봉 실수령액 계산기</a><a href="/tools/severance/">퇴직금 계산기</a><a href="/tools/lotto-tax/">로또 당첨금 실수령액</a>
 <h3>해설 글</h3><a href="/guide/">해설 글 모음</a><a class="sub" href="/guide/loan-repayment/">대출 상환 방식</a><a class="sub" href="/guide/deposit-savings/">예금과 적금 차이</a><a class="sub" href="/guide/lotto-tax/">로또 당첨금 세금</a>
 <h3>통계 해설</h3><a href="/stats/">해설 모음</a><a class="sub" href="/stats/appearance/">출현 횟수 읽기</a><a class="sub" href="/stats/odd-even-sum/">홀짝·합계 분포</a><a class="sub" href="/stats/myths/">당첨 보장이 틀린 이유</a>
@@ -38,10 +39,13 @@
 </div></div>
 <main>
 {{BODY}}
-<footer>© 2026 Zzaantech · <a href="/privacy/">개인정보처리방침</a> · <a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener">네이버 블로그</a></footer>
+<div class="react" data-post="tab-lotto"></div>
+<script type="module" src="/assets/react.js?v=a0a863f1"></script>
+<footer>© 2026 Zzaantech · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener">네이버 블로그</a></footer>
 </main>
-<nav class="bot"><div class="in"><a href="/"><b>🏠</b>홈</a><a href="/tools/lotto/" aria-current="page"><b>🎱</b>로또</a><a href="/tools/loan/"><b>🏦</b>계산</a><span aria-disabled="true"><b>⏳</b>준비중</span><a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener"><b><span class="nb">N</span></b>블로그</a></div></nav>
-<script src="/assets/app.js?v=55779814"></script>
+<nav class="bot"><div class="in"><a href="/"><b>🏠</b>홈</a><a href="/tools/lotto/" aria-current="page"><b>🎱</b>로또</a><a href="/tools/loan/"><b>🏦</b>계산</a><a href="/game/"><b>🎮</b>게임</a><a href="/webtoon/"><b>📚</b>웹툰</a><a href="https://blog.naver.com/zzaantech" target="_blank" rel="noopener"><b><span class="nb">N</span></b>블로그</a></div></nav>
+<script src="/assets/app.js?v=bbb16698"></script>
 
+<script src="/assets/blog.js?v=966537b0" data-category="복권" data-src="/data/blog_posts.json"></script>
 </body>
 </html>
