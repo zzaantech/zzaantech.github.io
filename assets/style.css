@@ -128,3 +128,5 @@ details summary{cursor:pointer;font-weight:700;padding:8px 0}
 .zr i{display:block;background:var(--line);border-radius:6px;height:14px;overflow:hidden}
 .zr i b{display:block;height:100%}
 .zr>span:last-child{text-align:right;white-space:nowrap}
+a.linkcard{display:block;color:var(--text);text-decoration:none}
+.linkcard span{display:block;margin:4px 0 0}
