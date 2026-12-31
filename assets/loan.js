@@ -21,7 +21,7 @@ function calc(){
   $('loanEmpty').hidden=ok;$('loanOut').hidden=!ok;
   if(ok){
     var rows=schedule(P,rate,n,type),total=rows.reduce(function(s,x){return s+x.int},0),a=rows[0].pay,z=rows[n-1].pay;
-    $('loanSum').innerHTML=(type==='eq'?'<li>매달 상환액 <b>'+won(a)+'</b></li>':type==='pr'?'<li>첫 달 <b>'+won(a)+'</b>, 마지막 달 <b>'+won(z)+'</b></li>':'<li>매달 이자 <b>'+won(a)+'</b>, 만기에 원금 <b>'+won(P)+'</b> 추가</li>')+
+    $('loanSum').innerHTML=(type==='eq'?'<li>매달 상환액 <b>'+won(a)+'</b> (전 기간 같음)</li>':type==='pr'?'<li>매달 상환액(첫 달 기준) <b>'+won(a)+'</b></li><li>마지막 달 <b>'+won(z)+'</b></li>':'<li>매달 이자(전 기간 같음) <b>'+won(a)+'</b>, 만기에 원금 <b>'+won(P)+'</b> 추가</li>')+
       '<li>총 이자 <b>'+won(total)+'</b></li><li>총 상환액 <b>'+won(P+total)+'</b></li>';
     var html='';
     for(var y=0;y*12<n;y++){var part=rows.slice(y*12,y*12+12),p=0,i=0;part.forEach(function(x){p+=x.pri;i+=x.int});
