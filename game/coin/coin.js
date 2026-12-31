@@ -65,6 +65,9 @@
   }
 
   const PIG_W = 49, PIG_H = 69;
+  const WALK = 260;            // 돼지가 걷는 속도(1초에 가는 픽셀)
+  let target = 0.5;            // 돼지가 걸어가는 곳(화면 너비의 비율)
+  const clampX = v => W ? Math.max(PIG_W / 2 / W, Math.min(1 - PIG_W / 2 / W, v)) : v;
   const pigLeft = () => Math.max(0, Math.min(W - PIG_W, x * W - PIG_W / 2));
 
   // 폭탄은 글자(이모지) 대신 직접 그린다. 이모지는 직전에 칠한 색의 투명도를 따라가 안 보일 수 있다.
@@ -144,6 +147,8 @@
 
   function update(dt) {
     time += dt;
+    const step = WALK * dt / W;
+    x += Math.max(-step, Math.min(step, clampX(target) - x));
     flash = Math.max(0, flash - dt);
     pops = pops.filter(p => (p.life -= dt) > 0);
     for (const p of pops) p.y -= 50 * dt;
@@ -186,6 +191,7 @@
 
   function run() {
     state = 'playing';
+    target = x;
     panel.hidden = true;
     pauseButton.disabled = false;
     last = performance.now();
@@ -228,19 +234,21 @@
   pauseButton.addEventListener('click', pause);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
-  const move = e => {
+  // 누르고 있거나 끄는 동안 그쪽으로 걸어가고, 손을 떼면 선다
+  const aim = e => {
     const rect = canvas.getBoundingClientRect();
-    x = (e.clientX - rect.left) / rect.width;
-    if (state !== 'playing') draw();
+    target = (e.clientX - rect.left) / rect.width;
   };
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); move(e); });
-  canvas.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') move(e); });
+  const halt = () => { target = x; };
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); aim(e); });
+  canvas.addEventListener('pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) aim(e); });
+  canvas.addEventListener('pointerup', halt);
+  canvas.addEventListener('pointercancel', halt);
+  const arrows = { ArrowLeft: 0, ArrowRight: 1 };
   addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      x = Math.max(0, Math.min(1, x + (e.key === 'ArrowLeft' ? -0.08 : 0.08)));
-    }
+    if (e.key in arrows) { e.preventDefault(); target = arrows[e.key]; }
   });
+  addEventListener('keyup', e => { if (e.key in arrows) halt(); });
   addEventListener('resize', resize);
   addEventListener('load', resize);   // 머리말 높이가 자리 잡은 뒤 다시 잰다
   new ResizeObserver(() => { if (canvas.clientWidth !== W) resize(); }).observe(canvas);
