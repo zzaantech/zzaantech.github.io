@@ -12,7 +12,11 @@ function counts(by,target){var c=Array(46).fill(0);for(var r=target-WINDOW;r<tar
 function pick6(rng,w){var pool=[],out=[],i,n;for(n=1;n<=45;n++)pool.push(n);
  for(i=0;i<6;i++){var tot=0;pool.forEach(function(n){tot+=w[n]});var x=rng()*tot,k=0;for(;k<pool.length-1;k++){x-=w[pool[k]];if(x<0)break}out.push(pool.splice(k,1)[0])}
  return out.sort(function(a,b){return a-b})}
-function statCombos(by,target,n){n=n||5;var w=counts(by,target).map(function(v){return 1+v}),rng=mulberry32(target),r=[];for(var i=0;i<n;i++)r.push(pick6(rng,w));return r}
+// 블로그 글(lotto_core.js statCombosBand)과 같은 방법. 한쪽만 바꾸면 번호가 달라진다.
+function sumBand(by,target){var a=[];for(var r=target-WINDOW;r<target;r++)a.push(by[r]?sum(by[r].numbers):0);
+ var m=sum(a)/a.length,sd=Math.sqrt(a.reduce(function(s,v){return s+(v-m)*(v-m)},0)/a.length);return{lo:Math.round(m-sd),hi:Math.round(m+sd)}}
+function statCombos(by,target,n){n=n||5;var w=counts(by,target).map(function(v){return 1+v}),rng=mulberry32(target),b=sumBand(by,target),r=[];
+ for(var i=0;i<n;i++){var x,k=0;do{x=pick6(rng,w);k++}while((sum(x)<b.lo||sum(x)>b.hi)&&k<500);r.push(x)}return r}
 function sum(a){return a.reduce(function(s,v){return s+v},0)}
 function rank(r,nums){var h=nums.filter(function(n){return r.numbers.indexOf(n)>=0}).length;
  if(h===6)return{h:h,k:1};if(h===5&&r.bonus&&nums.indexOf(r.bonus)>=0)return{h:h,k:2};if(h===5)return{h:h,k:3};if(h===4)return{h:h,k:4};if(h===3)return{h:h,k:5};return{h:h,k:0}}
